@@ -7,11 +7,15 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" />
 </p>
 
-<h1 align="center">VoiceGuard</h1>
-<h3 align="center">Real-Time AI Voice Fraud Detection Using Zero-Enrollment Dual-Fusion Analysis</h3>
+<h1 align="center">🛡️ VoiceGuard</h1>
+<h3 align="center">Enterprise AI-Powered Voice Fraud Detection System</h3>
 
 <p align="center">
-  <i>A novel system that detects AI-generated voice clones, deepfakes, and synthetic speech by fusing biological acoustic analysis with deep spectral embeddings — no prior voiceprint enrollment required.</i>
+  <b>Detect Deepfakes · Identify Voice Clones · Combat Synthetic Speech · Protect Banking Integrity</b>
+</p>
+
+<p align="center">
+  <i>A Zero-Enrollment, Dual-Fusion AI engine that detects AI-generated voice fraud in real-time using biological acoustic analysis and deep spectral embeddings — built for the Indian banking sector.</i>
 </p>
 
 ---
@@ -80,45 +84,17 @@ The XGBoost model outputs the final fraud probability, which is then mapped to a
 
 ## System Architecture
 
-```mermaid
-flowchart TB
-    subgraph INPUT["Audio Input"]
-        A["WAV / MP3 / FLAC / MIC"]
-    end
+<p align="center">
+  <img src="assets/system_architecture.png" alt="VoiceGuard System Architecture" width="700" />
+</p>
 
-    subgraph EXTRACTION["Feature Extraction"]
-        direction LR
-        B["Pipeline A\nBiological Acoustic\n97 Features\n(Librosa + SciPy)"]
-        C["Pipeline B\nDeep Spectral\n4,096 Features\n(Indic Wav2Vec2)"]
-    end
+The system follows a real-time, dual-stream audio forensics pipeline:
 
-    subgraph SCORING["Neural Network Scoring"]
-        direction LR
-        D["Bio-DNN\nPyTorch\n256 → 128 → 64 → 1"]
-        E["Deep-DNN\nPyTorch\n1024 → 512 → 128 → 1"]
-    end
-
-    subgraph FUSION["Meta-Fusion"]
-        F["XGBoost Meta-Classifier\n5 Features: bio_score, deep_score,\ndisagreement, max, min"]
-    end
-
-    subgraph OUTPUT["Output Layer"]
-        direction LR
-        G["Forensic Dashboard"]
-        H["XAI Compliance Report"]
-        I["LLM Chat Assistant"]
-    end
-
-    A --> B
-    A --> C
-    B --> D
-    C --> E
-    D --> F
-    E --> F
-    F --> G
-    F --> H
-    F --> I
-```
+1. **Audio Input** — WAV, MP3, FLAC, or live microphone recording is ingested and preprocessed.
+2. **Biological Stream** — Extracts 97 acoustic features (Jitter, Shimmer, HNR, Pitch, Replay Features) using Librosa and SciPy.
+3. **Deep Stream** — Extracts 4,096-dimensional embeddings using Indic Wav2Vec2 with Dual-Pass Multi-Condition Training.
+4. **Fusion Core** — An XGBoost meta-classifier fuses both streams into a single explainable fraud probability.
+5. **Output Layer** — Results are delivered to the Forensic Dashboard, Decision Engine, and Alert Dashboard.
 
 ---
 

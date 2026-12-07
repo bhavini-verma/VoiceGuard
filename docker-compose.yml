@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  voiceguard:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - vg_data:/app/backend
+
+volumes:
+  vg_data:

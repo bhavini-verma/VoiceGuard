@@ -1,26 +1,26 @@
-# Python caches
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Datasets and large audio files
-data/
-KAGGLE/
-
-# Local environments
+# Virtual Environment
 venv/
-.venv/
 env/
+.env
 
-# IDE files
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Data and Heavy Models (Ignored to avoid exceeding GitHub's 100MB limit)
+data/
+models/indicwav2vec-hindi/
+# We allow dl_bio.pt (283KB), dl_deep.pt (18MB), and meta_classifier.pkl (236KB) to be pushed.
+*.csv
+*.db
+*.wav
+*.mp3
+*.flac
+
+# IDE & OS Files
 .vscode/
 .idea/
-
-# Features and large outputs
-features/*.csv
-*.zip
-*.txt
-DEMONSTRATION/
-aria2/
-
+.DS_Store
+Thumbs.db
