@@ -161,7 +161,7 @@ def extract_bio_features(audio_path):
         features[f'MFCC_{i+1}_Mean'] = float(np.mean(mfccs[i]))
         features[f'MFCC_{i+1}_Std'] = float(np.std(mfccs[i]))
 
-    # 5b. Delta MFCCs (rate of spectral change — captures phoneme transition smoothness)
+    # 5b. Delta MFCCs (rate of spectral change - captures phoneme transition smoothness)
     delta_mfccs = librosa.feature.delta(mfccs)
     for i in range(13):
         features[f'Delta_MFCC_{i+1}_Mean'] = float(np.mean(delta_mfccs[i]))

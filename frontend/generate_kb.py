@@ -1,7 +1,8 @@
 import json
 import os
 
-kb_path = r"C:\Users\rajas\.gemini\antigravity-ide\scratch\VoiceGuard_Final_System\frontend\kb_data.json"
+# kb_data.json sits next to this script in frontend/
+kb_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb_data.json")
 
 kb_data = [
     {

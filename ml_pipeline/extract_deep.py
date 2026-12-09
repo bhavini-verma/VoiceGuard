@@ -175,7 +175,7 @@ def main():
 
     batch_size = 4
 
-    # === FILTER PARAMS — identical to fastapi_app_meta.py and extract_hard_val_mct.py ===
+    # Filter params - keep these the same in extract_deep.py, extract_deep_live.py and ml_pipeline/extract_deep.py
     from scipy.signal import butter, lfilter
     b_lp, a_lp = butter(4, 4000.0 / (16000.0 / 2.0), btype='low')
     MAX_SAMPLES = 10 * 16000  # 10-second truncation limit
@@ -194,7 +194,7 @@ def main():
         y_clean = y[:MAX_SAMPLES].astype(np.float32)
         y_degraded = lfilter(b_lp, a_lp, y_clean).astype(np.float32)
 
-        # lfilter is length-preserving — assert to catch any unexpected divergence
+        # lfilter is length-preserving - assert to catch any unexpected divergence
         assert len(y_clean) == len(y_degraded), \
             f"Length mismatch after lfilter: {len(y_clean)} vs {len(y_degraded)}"
 
@@ -274,7 +274,7 @@ def main():
                 batch_degraded.append(y_degraded)
                 batch_meta.append({'Filename': os.path.basename(file_path), 'Label': label})
             except Exception as e:
-                print(f"\n  Skipping corrupt/invalid file: {os.path.basename(file_path)} — {e}")
+                print(f"\n  Skipping corrupt/invalid file: {os.path.basename(file_path)} - {e}")
                 continue
 
         if not batch_clean:
@@ -292,7 +292,7 @@ def main():
                     row = extract_single_file_mct(file_path, label)
                     batch_results.append(row)
                 except Exception as single_err:
-                    print(f"    Per-file fallback failed: {os.path.basename(file_path)} — {single_err}")
+                    print(f"    Per-file fallback failed: {os.path.basename(file_path)} - {single_err}")
                     continue
 
         if not batch_results:

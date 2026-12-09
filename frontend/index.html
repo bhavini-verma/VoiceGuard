@@ -1663,7 +1663,7 @@
       }
     }
 
-    /* ==================== NEW WORKFLOW FEATURES STYLES ==================== */
+    /* ==================== CASE WORKFLOW STYLES ==================== */
     /* AI CHAT ASSISTANT */
     .chat-panel {
       display: flex;
@@ -3605,7 +3605,7 @@
           <span class="section-badge">WAV · MP3 · FLAC · OGG · M4A</span>
         </div>
 
-        <!-- NEW: Dynamic Case Intake Form -->
+        <!-- Case intake form -->
         <div class="card" style="margin-bottom:14px">
           <div class="card-title"><i class="ti ti-user-plus"></i>DYNAMIC CASE INTAKE</div>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;">
@@ -4756,7 +4756,6 @@
         </div>
       </div>
       <!-- ======== AI INVESTIGATOR PAGE ======== -->
-      <!-- ======== AI INVESTIGATOR PAGE ======== -->
       <div id="page-investigator" class="page-section" style="display:none">
         <!-- Case Header -->
         <div class="section-hdr">
@@ -5727,7 +5726,7 @@
     let LAST_ANALYSIS = null;
     let storedAudioBuffer = null;
 
-    // Async chunk overlay fetcher — fires after /analyze returns
+    // Async chunk overlay fetcher - fires after /analyze returns
     async function _fetchChunkOverlays(file) {
       try {
         if (_chunkFetchController) _chunkFetchController.abort();
@@ -7040,7 +7039,7 @@
     // Initialize default view
     switchIntakeTab('file');
 
-    // ==================== NEW WORKFLOW FEATURES ====================
+    // ==================== CASE WORKFLOW ====================
 
     // ========== CHAT KNOWLEDGE BASE ==========
     const CHAT_KNOWLEDGE = {
@@ -7434,7 +7433,7 @@
         },
         body: JSON.stringify(state)
       }).then(r => r.json()).then(data => {
-        // Silent. We now only fetch from DB when finalizing.
+        // Audit logs are only fetched from the DB when a case is finalized
       }).catch(e => console.error(e));
     }
 
@@ -7454,7 +7453,7 @@
           headers: { 'x-api-key': 'voiceguard123', 'Content-Type': 'application/json' },
           body: JSON.stringify({ otp: true })
         }).then(r => r.json()).then(data => {
-          // Silent. We now only fetch from DB when finalizing.
+          // Audit logs are only fetched from the DB when a case is finalized
         });
 
         setTimeout(() => {
@@ -7649,7 +7648,7 @@
       const rptInvTs = document.getElementById('rpt-inv-ts');
       if (rptInvTs) rptInvTs.textContent = 'Timestamp: ' + new Date(result.timestamp).toLocaleString('en-IN');
 
-      // Investigation timeline — mark all as done
+      // Investigation timeline - mark all as done
       for (let i = 0; i <= 7; i++) {
         const dot = document.getElementById('itl-' + i);
         const step = document.getElementById('itx-' + i);
@@ -7802,7 +7801,6 @@
             bodyHtml += `</div>`;
           }
 
-          // Meta and feedback sections removed per user request
 
           // Left icon/badge: plain chevron for definition, numbered badge for SOP
           const leftIcon = art.isSop ? `<div class="kb-sop-num" style="margin-right:12px;">${art.steps.length}</div>` : ``;
@@ -7976,7 +7974,7 @@
         origProcess();
         setTimeout(() => {
           sessionNewLogs++;
-          // Re-fetch the audit logs from DB which will automatically pull the newly generated case!
+          // Refresh audit logs so the new case shows up
           fetchAuditLogsFromDB();
         }, 4500);
       };

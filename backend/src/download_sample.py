@@ -10,7 +10,7 @@ from tqdm import tqdm
 os.makedirs("data/real", exist_ok=True)
 os.makedirs("data/fake", exist_ok=True)
 
-# WaveFake small subset — openly available on GitHub
+# WaveFake small subset - openly available on GitHub
 WAVEFAKE_URL = "https://github.com/RUB-SysSec/WaveFake/releases/download/v1/wavefake_small.zip"
 
 print("Downloading WaveFake sample...")

@@ -1,13 +1,13 @@
 """
-VoiceGuard — Hindi Fake Generator Diversification
-==================================================
+VoiceGuard - Hindi Fake Generator Diversification
+
 Downloads additional Hindi fake audio from multiple synthesis architectures
 to prevent the model from overfitting to FreeVC artifacts.
 
 Generators added:
-  1. xtts_v2     — from IndicSynth parquet shard (direct HF download)
-  2. edge-tts    — Microsoft Azure Neural TTS (free, no API key)
-  3. gTTS        — Google Translate TTS (free, parametric)
+  1. xtts_v2     - from IndicSynth parquet shard (direct HF download)
+  2. edge-tts    - Microsoft Azure Neural TTS (free, no API key)
+  3. gTTS        - Google Translate TTS (free, parametric)
 """
 
 import os
@@ -79,8 +79,7 @@ HINDI_SENTENCES = [
 ]
 
 
-# ─── 1. Ingest XTTS_V2 from IndicSynth (download parquet shard directly) ────
-
+# --- 1. Ingest XTTS_V2 from IndicSynth (download parquet shard directly) ---
 def ingest_xtts_from_indicsynth(target_count=100):
     """Download xtts_v2 samples from IndicSynth Hindi by loading a later parquet shard."""
     out_dir = os.path.join(FAKE_DIR, "indicsynth_hindi_xtts")
@@ -134,8 +133,7 @@ def ingest_xtts_from_indicsynth(target_count=100):
     return collected
 
 
-# ─── 2. Generate Hindi fakes using Edge TTS (Microsoft Neural TTS) ──────────
-
+# --- 2. Generate Hindi fakes using Edge TTS (Microsoft Neural TTS) ---
 async def generate_edge_tts_hindi(target_count=100):
     """Generate Hindi TTS using Microsoft Edge TTS (free, neural voices)."""
     import edge_tts
@@ -196,8 +194,7 @@ async def generate_edge_tts_hindi(target_count=100):
     return collected
 
 
-# ─── 3. Generate Hindi fakes using Google TTS (parametric) ──────────────────
-
+# --- 3. Generate Hindi fakes using Google TTS (parametric) ---
 def generate_gtts_hindi(target_count=100):
     """Generate Hindi TTS using Google Translate TTS (free, parametric)."""
     from gtts import gTTS
@@ -250,11 +247,10 @@ def generate_gtts_hindi(target_count=100):
     return collected
 
 
-# ─── Main ───────────────────────────────────────────────────────────────────
-
+# --- Main ---
 def main():
     print("=" * 70)
-    print("VoiceGuard — Hindi Fake Generator Diversification")
+    print("VoiceGuard - Hindi Fake Generator Diversification")
     print("=" * 70)
     sys.stdout.flush()
 

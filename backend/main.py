@@ -525,15 +525,15 @@ async def analyze_audio(
 
         def classify_risk(score):
             if score >= 0.75:
-                return "CRITICAL", "HIGH", "🔴 Critical Risk — AI-Generated Audio Detected"
+                return "CRITICAL", "HIGH", "🔴 Critical Risk - AI-Generated Audio Detected"
             elif score >= 0.50:
-                return "HIGH_RISK", "HIGH", "🟠 High Risk — Strong Synthesis Indicators"
+                return "HIGH_RISK", "HIGH", "🟠 High Risk - Strong Synthesis Indicators"
             elif score >= 0.25:
-                return "MODERATE", "MEDIUM", "🟡 Moderate Risk — Analyst Review Required"
+                return "MODERATE", "MEDIUM", "🟡 Moderate Risk - Analyst Review Required"
             elif score >= 0.10:
-                return "LOW_RISK", "LOW", "🟢 Low Risk — Minor Anomalies Detected"
+                return "LOW_RISK", "LOW", "🟢 Low Risk - Minor Anomalies Detected"
             else:
-                return "CLEAR", "LOW", "🟢 Clear — Genuine Human Voice"
+                return "CLEAR", "LOW", "🟢 Clear - Genuine Human Voice"
 
         verdict, risk_level, label = classify_risk(p_fused)
         raw_conf = 70.0 + 30.0 * (abs(p_fused - 0.5) / 0.5)
@@ -549,9 +549,9 @@ async def analyze_audio(
         if disagreement > 0.30:
             flags.append("HIGH_DISAGREEMENT")
             if p_bio > p_deep:
-                risk_factors.append(f"High model disagreement ({disagreement*100:.1f}%) — Bio stream flags synthetic patterns the Deep stream missed")
+                risk_factors.append(f"High model disagreement ({disagreement*100:.1f}%) - Bio stream flags synthetic patterns the Deep stream missed")
             else:
-                risk_factors.append(f"High model disagreement ({disagreement*100:.1f}%) — Deep stream detects vocoder artifacts the Bio stream missed")
+                risk_factors.append(f"High model disagreement ({disagreement*100:.1f}%) - Deep stream detects vocoder artifacts the Bio stream missed")
         elif disagreement < 0.10:
             flags.append("STREAMS_AGREE")
             if p_fused < 0.25:
@@ -608,15 +608,15 @@ async def analyze_audio(
 
         def stream_assessment(score, stream_name):
             if score < 0.10:
-                return f"Confident genuine — no {stream_name} anomalies detected"
+                return f"Confident genuine - no {stream_name} anomalies detected"
             elif score < 0.25:
-                return f"Likely genuine — minor {stream_name} anomalies present"
+                return f"Likely genuine - minor {stream_name} anomalies present"
             elif score < 0.50:
-                return f"Borderline — {stream_name} patterns are atypical but not conclusive"
+                return f"Borderline - {stream_name} patterns are atypical but not conclusive"
             elif score < 0.75:
-                return f"Likely synthetic — {stream_name} detects significant anomalies"
+                return f"Likely synthetic - {stream_name} detects significant anomalies"
             else:
-                return f"Confident synthetic — strong {stream_name} indicators of AI generation"
+                return f"Confident synthetic - strong {stream_name} indicators of AI generation"
 
         def agreement_level(d):
             if d < 0.10: return f"HIGH ({d*100:.1f}% disagreement)"
@@ -631,7 +631,7 @@ async def analyze_audio(
         elif p_fused >= 0.50:
             primary_concern = "Both streams indicate this audio contains synthetic speech characteristics"
         elif p_fused >= 0.25:
-            primary_concern = "Inconclusive analysis — audio shows some atypical patterns"
+            primary_concern = "Inconclusive analysis - audio shows some atypical patterns"
         else:
             primary_concern = "No significant synthesis indicators detected"
 
@@ -648,7 +648,7 @@ async def analyze_audio(
             rec = {"action": "REVIEW", "urgency": "MEDIUM", "detail": "Model disagreement exceeds safety threshold. Route to analyst for manual review."}
             verdict = "MODERATE"
             risk_level = "MEDIUM"
-            label = "🟡 Moderate Risk — High Model Disagreement"
+            label = "🟡 Moderate Risk - High Model Disagreement"
 
         # Generate the dynamic z-score narrative
         narrative_parts = []
@@ -1053,7 +1053,7 @@ async def analyze_chunks(
     """Per-window bio-feature scoring for forensic overlay.
     
     Slices audio into 2-3s windows and runs ONLY the cheap bio-feature
-    extraction (jitter, shimmer, HNR, MFCCs — pure DSP, no neural net)
+    extraction (jitter, shimmer, HNR, MFCCs - pure DSP, no neural net)
     per window, then scores each via the BioDNN model.
     
     This endpoint is called AFTER /analyze returns, in the background.
@@ -1199,7 +1199,7 @@ def _score_chunk_bio(chunk_audio, sr=16000, source="FILE_UPLOAD"):
     
     This is the cheap path: pure signal processing (jitter, shimmer, HNR,
     MFCCs, spectral features). No Wav2Vec2, no deep model.
-    Takes a numpy array directly — no file I/O.
+    Takes a numpy array directly - no file I/O.
     """
     import soundfile as sf
     

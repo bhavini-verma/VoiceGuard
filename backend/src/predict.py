@@ -1,5 +1,5 @@
 """
-VoiceGuard — Inference
+VoiceGuard - Inference
 src/predict.py
 
 Usage:
@@ -13,12 +13,10 @@ import librosa
 import joblib
 import os
 
-# ── CONFIG ──────────────────────────────────────────
+# --- CONFIG ---
 SR       = 16000
 N_MFCC   = 40
 DURATION = 3
-# ────────────────────────────────────────────────────
-
 # Risk thresholds (probability of being FAKE)
 LOW_MAX  = 0.40   # 0–40%  → LOW
 MED_MAX  = 0.70   # 40–70% → MEDIUM
@@ -26,7 +24,7 @@ MED_MAX  = 0.70   # 40–70% → MEDIUM
 
 
 def extract_features(file_path):
-    """Same pipeline as extract.py — must stay in sync."""
+    """Must match the feature extraction used when the model was trained."""
     y, sr = librosa.load(file_path, sr=SR, duration=DURATION, mono=True)
 
     mfcc         = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=N_MFCC)
@@ -87,9 +85,9 @@ def risk_label(prob_fake):
 def predict(audio_path, model_path="models/model.pkl", scaler_path="models/scaler.pkl"):
     # Load model and scaler
     if not os.path.exists(model_path):
-        raise FileNotFoundError(f"Model not found: {model_path} — run train.py first")
+        raise FileNotFoundError(f"Model not found: {model_path} - run train.py first")
     if not os.path.exists(scaler_path):
-        raise FileNotFoundError(f"Scaler not found: {scaler_path} — run train.py first")
+        raise FileNotFoundError(f"Scaler not found: {scaler_path} - run train.py first")
 
     model  = joblib.load(model_path)
     scaler = joblib.load(scaler_path)
@@ -117,7 +115,7 @@ def predict(audio_path, model_path="models/model.pkl", scaler_path="models/scale
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="VoiceGuard — predict real vs AI voice")
+    parser = argparse.ArgumentParser(description="VoiceGuard - predict real vs AI voice")
     parser.add_argument("--audio",  required=True,             help="Path to WAV file")
     parser.add_argument("--model",  default="models/model.pkl",  help="Path to model.pkl")
     parser.add_argument("--scaler", default="models/scaler.pkl", help="Path to scaler.pkl")
